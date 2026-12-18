@@ -1,0 +1,47 @@
+@font-face { font-family: "Alegreya Sans SC"; src: url("../font/AlegreyaSansSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --fondo: #15110f; --carta: #1f1916; --riga: #3a2d27; --testo: #f1e9e2; --tenue: #b9aaa0;
+  --bordeaux: #8c1c2b; --bordeaux-chiaro: #b52b3f; --oro: #f2c94c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--testo); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, .pulsante, nav a { font-family: "Alegreya Sans SC", system-ui, sans-serif; font-weight: 700; }
+a { color: var(--oro); }
+img { display: block; max-width: 100%; }
+
+header {
+  min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 3rem 1.25rem;
+  background: linear-gradient(180deg, rgba(21,17,15,.35) 0%, rgba(21,17,15,.55) 60%, var(--fondo) 100%), url("../img/copertina.jpg") center / cover no-repeat;
+}
+header h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1; margin: 0 0 .4rem; color: #fff;
+  text-shadow: 0 0 2px #000, 0 4px 18px rgba(0,0,0,.8); }
+header p.motto { font-size: clamp(1.15rem, 2.6vw, 1.6rem); margin: 0 0 2rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+.pulsanti { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.pulsante { display: inline-block; padding: .75rem 1.5rem; border-radius: .5rem; text-decoration: none; font-size: 1.2rem;
+  background: var(--bordeaux); color: #fff; border: 2px solid #fff; transition: background .15s; }
+.pulsante:hover, .pulsante:focus-visible { background: var(--bordeaux-chiaro); }
+.pulsante.secondario { background: rgba(0,0,0,.45); }
+.versione { margin-top: 1rem; font-size: .95rem; color: #eee; text-shadow: 0 1px 6px #000; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+section { padding: 3rem 0 1rem; }
+h2 { font-size: 2rem; margin: 0 0 1rem; color: var(--oro); }
+.intro { font-size: 1.15rem; max-width: 46rem; }
+
+.cose { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.cosa { background: var(--carta); border: 1px solid var(--riga); border-radius: .6rem; padding: 1.1rem 1.2rem; }
+.cosa h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
+.cosa p { margin: 0; color: var(--tenue); }
+
+.galleria { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .8rem; }
+.galleria img { border-radius: .5rem; border: 1px solid var(--riga); width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+table { width: 100%; border-collapse: collapse; background: var(--carta); border-radius: .6rem; overflow: hidden; }
+th, td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--riga); vertical-align: top; }
+th { font-family: "Alegreya Sans SC", sans-serif; color: var(--oro); font-size: 1.1rem; }
+tr:last-child td { border-bottom: 0; }
+.nota { color: var(--tenue); font-size: .95rem; }
+.pegi { display: inline-block; font-weight: 700; padding: .05rem .45rem; border-radius: .3rem; background: #fff; color: #000; font-size: .85rem; }
+
+footer { border-top: 1px solid var(--riga); padding: 2rem 1.25rem; text-align: center; color: var(--tenue); font-size: .95rem; }
