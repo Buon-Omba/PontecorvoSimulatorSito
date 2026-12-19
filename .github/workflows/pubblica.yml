@@ -1,13 +1,11 @@
 # Pubblica il sito su GitHub Pages (Impostazioni > Pages > Source: «GitHub Actions»).
-# Parte a ogni push su main e, dopo ogni invio accolto, da classifiche.yml (i push fatti dalle Action non
-# avviano altre Action, per questo lo chiama lei).
+# Parte a ogni push su main, o a mano.
 name: Pubblica il sito
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_call:
 
 concurrency:
   group: pages
@@ -26,8 +24,6 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main          # chiamata da classifiche.yml: serve il commit con le classifiche appena salvate
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
